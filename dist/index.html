@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICM Preflop Solver &amp; MTT Hand Review — Free Local Push/Fold &amp; Bubble Factor Solver</title>
+<meta name="description" content="Free, 100% local ICM preflop solver and MTT hand-history reviewer. Drop PokerStars, GGPoker, ACR/WPN, CoinPoker or PokerNow hand histories; every short-stack shove, call and bubble spot is solved with exact Malmuth-Harville ICM, Bubble Factors and Nash push/fold ranges. Nothing is uploaded.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1016">
+<link rel="canonical" href="https://cryptogambling.best/tools/icm-preflop-solver/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cryptogambling.best">
+<meta property="og:url" content="https://cryptogambling.best/tools/icm-preflop-solver/">
+<meta property="og:title" content="ICM Preflop Solver &amp; MTT Hand Review — exact ICM, Bubble Factors, Nash push/fold">
+<meta property="og:description" content="Drop your MTT hand histories; every bubble or final-table all-in is graded with exact Malmuth-Harville ICM and solved Nash push/fold ranges — in your browser, free, nothing uploaded.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ICM Preflop Solver &amp; MTT Hand Review — free, local">
+<meta name="twitter:description" content="Exact ICM + Bubble Factor matrix + Nash push/fold solver + batch MTT hand review. 100% client-side, zero upload.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1218'/%3E%3Cpath d='M32 12c-8 9-14 15-14 23a14 14 0 0028 0c0-8-6-14-14-23z' fill='none' stroke='%2334e39b' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!--
+  Privacy guard: wraps fetch / XMLHttpRequest / sendBeacon / WebSocket / EventSource
+  before any app code runs so the "100% Local — 0 bytes uploaded · net calls: 0"
+  badge can prove this tab makes zero outbound requests.
+-->
+<script>
+(function () {
+  window.__icmErrors = [];
+  try { var _ce = console.error.bind(console); console.error = function () { try { window.__icmErrors.push('console: ' + Array.prototype.slice.call(arguments).map(String).join(' ')); } catch (x) {} return _ce.apply(console, arguments); }; } catch (x) {}
+  window.addEventListener('error', function (e) { try { window.__icmErrors.push(String(e.message || e.error) + ' @ ' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno); } catch (x) {} });
+  window.addEventListener('unhandledrejection', function (e) { try { window.__icmErrors.push('rejection: ' + String((e.reason && e.reason.message) || e.reason)); } catch (x) {} });
+  var s = window.__icmNet = { calls: 0, bytes: 0, urls: [] };
+  function note(url, bytes) {
+    s.calls++; s.bytes += (bytes || 0);
+    if (s.urls.length < 20) s.urls.push(String(url || '').slice(0, 200));
+    try { document.dispatchEvent(new CustomEvent('icm-net')); } catch (e) {}
+  }
+  try {
+    if (window.fetch) {
+      var of = window.fetch;
+      window.fetch = function (input, init) {
+        var u = (typeof input === 'string') ? input : ((input && input.url) || '');
+        var b = 0;
+        try { if (init && init.body != null) b = (typeof init.body === 'string') ? init.body.length : (init.body.size || init.body.byteLength || 0); } catch (e) {}
+        note(u, b);
+        return of.apply(this, arguments);
+      };
+    }
+    if (window.XMLHttpRequest) {
+      var XP = XMLHttpRequest.prototype, op = XP.open, se = XP.send;
+      XP.open = function (m, u) { this.__icmUrl = u; return op.apply(this, arguments); };
+      XP.send = function (body) {
+        var b = 0;
+        try { if (body != null) b = (typeof body === 'string') ? body.length : (body.size || body.byteLength || 0); } catch (e) {}
+        note(this.__icmUrl || '', b);
+        return se.apply(this, arguments);
+      };
+    }
+    if (navigator.sendBeacon) {
+      var osb = navigator.sendBeacon.bind(navigator);
+      navigator.sendBeacon = function (u, d) { note(u, (d && (d.size || d.byteLength)) || 0); return osb(u, d); };
+    }
+    if (window.WebSocket) {
+      var OW = window.WebSocket;
+      var PW = function (u, p) { note('ws:' + u, 0); return new OW(u, p); };
+      PW.prototype = OW.prototype; PW.CONNECTING = OW.CONNECTING; PW.OPEN = OW.OPEN; PW.CLOSING = OW.CLOSING; PW.CLOSED = OW.CLOSED;
+      window.WebSocket = PW;
+    }
+    if (window.EventSource) {
+      var OE = window.EventSource;
+      var PE = function (u, c) { note('sse:' + u, 0); return new OE(u, c); };
+      PE.prototype = OE.prototype;
+      window.EventSource = PE;
+    }
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "ICM Preflop Solver & MTT Hand Review",
+      "url": "https://cryptogambling.best/tools/icm-preflop-solver/",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Any modern browser",
+      "description": "100% local ICM preflop solver and MTT hand-history reviewer. Exact Malmuth-Harville ICM equity, Bubble Factor and risk-premium matrix, 169x169 preflop equity table, Nash push/fold with node locking, PKO bounty support and batch hand-history grading.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/Kuldar-K/icm-preflop-solver",
+      "sameAs": ["https://github.com/Kuldar-K/icm-preflop-solver"],
+      "featureList": [
+        "Exact Malmuth-Harville ICM equity for 2-10 players with deterministic Monte-Carlo fallback above 10",
+        "Bubble Factor and required calling equity matrix for every seat matchup",
+        "169x169 preflop all-in equity table with card-removal weighting",
+        "Multi-player Nash push/fold solver (2-9 players) with exploitability reporting",
+        "Facing-open-raise 3-bet shove / resteal EV mode",
+        "Node locking (top-X% slider, presets or click the 13x13 grid) for exploitative re-solves",
+        "Progressive-knockout bounty support",
+        "Batch MTT hand-review grader for PokerStars, GGPoker, ACR/WPN, CoinPoker and PokerNow",
+        "ChipEV vs ICM comparison, range export, CSV/JSON export and printable study report"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to review your MTT hands with exact ICM",
+      "totalTime": "PT2M",
+      "step": [
+        { "@type": "HowToStep", "name": "Export your hand histories", "text": "In PokerStars, GGPoker, ACR/WPN, CoinPoker or PokerNow export your tournament hand history to a .txt, .log or .csv file (a .zip or .gz archive is fine too)." },
+        { "@type": "HowToStep", "name": "Drop the file into the page", "text": "Drop the file on the MTT Review panel. The file is read in your browser with the File API and never leaves the tab." },
+        { "@type": "HowToStep", "name": "Pick the payout stage", "text": "Choose a payout preset such as Final Table 9-max, Bubble, Deep ITM or Early/ChipEV, or paste your own payout structure." },
+        { "@type": "HowToStep", "name": "Read the graded spots", "text": "Every short-stack shove, call-all-in or resteal decision is solved under exact ICM Nash and graded Optimal, Marginal, Inaccuracy or Blunder with the EV lost in % of the prize pool." },
+        { "@type": "HowToStep", "name": "Open a hand in the solver", "text": "Click Open in Solver to load the exact stacks, blinds, ante and payouts into the interactive solver with the Hero hand highlighted on the 13x13 grid." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is Malmuth-Harville ICM?", "acceptedAnswer": { "@type": "Answer", "text": "It is the standard tournament equity model: the probability that a player wins the remaining chips is proportional to their stack, and after removing the winner the same rule applies to the next place. The result is each player's expected share of the prize pool as a function of every stack and the payout structure. This tool computes it exactly for up to 10 players." } },
+        { "@type": "Question", "name": "What is a Bubble Factor?", "acceptedAnswer": { "@type": "Answer", "text": "Bubble Factor is the ratio of the ICM equity you lose when you lose the pot to the ICM equity you gain when you win it. Above 1.0 losing costs more than winning gains, so you need more equity than the pot odds suggest. Required calling equity at a 50% ChipEV baseline equals BF / (1 + BF)." } },
+        { "@type": "Question", "name": "Can I use this tool while playing?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is for offline, post-session study only. Using any solver as real-time assistance at live or online tables violates the rules of virtually every poker room and may be illegal." } },
+        { "@type": "Question", "name": "Does it upload my hand histories?", "acceptedAnswer": { "@type": "Answer", "text": "No. The page is static files, the Content-Security-Policy sets connect-src to none, and fetch, XHR, sendBeacon, WebSocket and EventSource are wrapped before app code runs. The header badge shows the live count of outbound calls, which stays at zero." } },
+        { "@type": "Question", "name": "How accurate is the preflop equity table?", "acceptedAnswer": { "@type": "Answer", "text": "Every class matchup is enumerated over all disjoint combo pairs and sampled with 120,000 boards; nine benchmark matchups are solved by exact enumeration of every board and agree with published values to within 0.01 percentage points." } },
+        { "@type": "Question", "name": "Does the solver model future game simulation (FGS) or postflop play?", "acceptedAnswer": { "@type": "Answer", "text": "No. It solves the preflop push/fold and resteal decision trees with ICM payoffs, and assumes a check-down when the money goes in. It is not a postflop or multi-street GTO solver, and FGS is not modelled." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="icm-root" id="icm-root" data-theme="dark">
+
+  <header class="icm-head">
+    <div class="icm-head-in">
+      <div class="icm-brand">
+        <svg class="icm-logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 11c-6 7-10 11.5-10 17a10 10 0 0020 0c0-5.5-4-10-10-17z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <div>
+          <h1 class="icm-h1">ICM Preflop Solver <span>&amp;</span> MTT Hand Review</h1>
+          <p class="icm-sub">Exact Malmuth-Harville ICM · Bubble Factor matrix · Nash push/fold · batch hand-history grading</p>
+        </div>
+      </div>
+      <div class="icm-head-right">
+        <a class="icm-mit-link" id="icm-mitLink" href="https://github.com/Kuldar-K/icm-preflop-solver" target="_blank" rel="noopener noreferrer">MIT source ↗</a>
+        <span class="icm-badge icm-badge-local" id="icm-privacyBadge" data-calls="0">100% Local — 0 bytes uploaded · net calls: 0</span>
+        <button class="icm-btn icm-btn-ghost" id="icm-themeToggle" type="button" aria-label="Toggle colour theme">Light</button>
+      </div>
+    </div>
+    <div class="icm-rta" id="icm-rtaNotice" role="note">
+      <strong>Post-session study only — no RTA.</strong> For offline MTT review and study. Never use as Real-Time Assistance at live or online tables: doing so breaks the rules of every major poker room.
+    </div>
+  </header>
+
+  <nav class="icm-tabs" id="icm-tabs" role="tablist">
+    <button class="icm-tab icm-tab-on" data-tab="solver" id="icm-tabSolver" role="tab" type="button">Solver</button>
+    <button class="icm-tab" data-tab="review" id="icm-tabReview" role="tab" type="button">MTT Hand Review</button>
+    <button class="icm-tab" data-tab="method" id="icm-tabMethod" role="tab" type="button">Methodology &amp; FAQ</button>
+  </nav>
+
+  <main class="icm-main">
+
+    <!-- ============================ SOLVER ============================ -->
+    <section class="icm-panel icm-panel-on" id="icm-panelSolver" role="tabpanel" aria-labelledby="icm-tabSolver">
+      <div class="icm-demos">
+        <button class="icm-btn icm-btn-primary" id="icm-presetBtn" type="button">Load Final Table Spot Preset</button>
+        <button class="icm-btn" id="icm-sampleBtn" type="button">Load Sample 120-Hand MTT Session</button>
+        <span class="icm-hint">Both run entirely on your machine — no files needed to try the tool.</span>
+      </div>
+
+      <div class="icm-solver-grid">
+        <aside class="icm-card icm-controls" id="icm-controls">
+          <h2 class="icm-h2">Spot setup</h2>
+
+          <div class="icm-field">
+            <label class="icm-label" for="icm-mode">Decision type</label>
+            <select class="icm-input" id="icm-mode">
+              <option value="pushfold">Push / fold (Hero first to act)</option>
+              <option value="resteal">Facing an open raise (3-bet shove)</option>
+            </select>
+          </div>
+
+          <div class="icm-field">
+            <label class="icm-label" for="icm-players">Players in the hand (Hero first to act)</label>
+            <select class="icm-input" id="icm-players">
+              <option value="2">2 — heads-up</option>
+              <option value="3">3</option>
+              <option value="4" selected>4 — final table</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9 — full final table</option>
+            </select>
+          </div>
+
+          <div class="icm-field">
+            <label class="icm-label">Stacks (BB) — Hero first</label>
+            <div class="icm-stacks" id="icm-stacks"></div>
+            <div class="icm-row icm-row-sm">
+              <label class="icm-check"><input type="checkbox" id="icm-unitToggle"> stacks in chips</label>
+              <input class="icm-input icm-input-sm" id="icm-bbChips" type="number" min="1" step="1" value="1000" aria-label="Big blind in chips" title="Big blind in chips (when stacks are entered in chips)">
+            </div>
+          </div>
+
+          <div class="icm-row">
+            <div class="icm-field icm-field-half">
+              <label class="icm-label" for="icm-sb">SB (BB)</label>
+              <input class="icm-input" id="icm-sb" type="number" min="0" step="0.1" value="0.5">
+            </div>
+            <div class="icm-field icm-field-half">
+              <label class="icm-label" for="icm-bb">BB</label>
+              <input class="icm-input" id="icm-bb" type="number" min="0.1" step="0.1" value="1">
+            </div>
+          </div>
+
+          <div class="icm-row">
+            <div class="icm-field icm-field-half">
+              <label class="icm-label" for="icm-anteType">Ante</label>
+              <select class="icm-input" id="icm-anteType">
+                <option value="bb">Big-blind ante</option>
+                <option value="classic">Classic (all players)</option>
+                <option value="none">No ante</option>
+              </select>
+            </div>
+            <div class="icm-field icm-field-half">
+              <label class="icm-label" for="icm-ante">Ante (BB)</label>
+              <input class="icm-input" id="icm-ante" type="number" min="0" step="0.1" value="1">
+            </div>
+          </div>
+
+          <div class="icm-field" id="icm-restealRows" hidden>
+            <div class="icm-row">
+              <div class="icm-field icm-field-third">
+                <label class="icm-label" for="icm-openTo">Open size (BB)</label>
+                <input class="icm-input" id="icm-openTo" type="number" min="1" step="0.1" value="2.2">
+              </div>
+              <div class="icm-field icm-field-third">
+                <label class="icm-label" for="icm-openerRange">Opener range %</label>
+                <input class="icm-input" id="icm-openerRange" type="number" min="1" max="100" step="1" value="40">
+              </div>
+              <div class="icm-field icm-field-third">
+                <label class="icm-label" for="icm-openerCall">Calls shove %</label>
+                <input class="icm-input" id="icm-openerCall" type="number" min="0.5" max="50" step="0.5" value="7">
+              </div>
+            </div>
+          </div>
+
+          <div class="icm-field">
+            <label class="icm-label" for="icm-payoutPreset">Payout structure</label>
+            <select class="icm-input" id="icm-payoutPreset">
+              <option value="ft9">9-max MTT Final Table</option>
+              <option value="ft6">6-max Final Table</option>
+              <option value="ft8">8-max MTT Final Table</option>
+              <option value="sng9">9-man SNG 50/30/20</option>
+              <option value="sng6">6-man SNG 65/35</option>
+              <option value="satellite">Satellite Bubble · 5 left · 4 paid</option>
+              <option value="chipEV">ChipEV · 100% winner-takes-all</option>
+              <option value="custom">Custom…</option>
+            </select>
+          </div>
+          <div class="icm-field">
+            <label class="icm-label" for="icm-payouts">Payouts (relative, e.g. 50, 30, 20)</label>
+            <input class="icm-input" id="icm-payouts" type="text" inputmode="decimal" spellcheck="false" placeholder="50, 30, 20">
+            <p class="icm-help">Any positive numbers: they are normalised to the prize pool. Missing places are zero.</p>
+          </div>
+
+          <div class="icm-row">
+            <div class="icm-field icm-field-half">
+              <label class="icm-label" for="icm-pool">Prize pool ($)</label>
+              <input class="icm-input" id="icm-pool" type="number" min="1" step="1" value="100000">
+            </div>
+            <div class="icm-field icm-field-half">
+              <label class="icm-label" for="icm-dead">Dead ante (BB)</label>
+              <input class="icm-input" id="icm-dead" type="number" min="0" step="0.1" value="0">
+            </div>
+          </div>
+          <div class="icm-field">
+            <label class="icm-label" for="icm-bounties">PKO bounties ($ per player, optional)</label>
+            <input class="icm-input" id="icm-bounties" type="text" inputmode="decimal" spellcheck="false" placeholder="e.g. 4000, 4000, 4000, 4000">
+            <p class="icm-help">Bounty equity uses the proportional-eliminator model (see Methodology). Leave empty for a freezeout.</p>
+          </div>
+
+          <div class="icm-actions">
+            <button class="icm-btn icm-btn-primary" id="icm-solveBtn" type="button">Solve</button>
+            <span class="icm-hint" id="icm-autoNote">auto-solves on change</span>
+          </div>
+        </aside>
+
+        <div class="icm-results">
+          <div class="icm-card">
+            <div class="icm-card-head">
+              <h2 class="icm-h2" id="icm-spotTitle">Spot</h2>
+              <div class="icm-seat-tabs" id="icm-seatTabs"></div>
+            </div>
+            <div class="icm-kpis" id="icm-solverKpis"></div>
+            <div class="icm-gridwrap">
+              <div class="icm-gridcol">
+                <div class="icm-grid-head">
+                  <h3 class="icm-h3" id="icm-gridTitle">13×13 range grid</h3>
+                  <div class="icm-legend">
+                    <span class="icm-chip icm-chip-pos">+EV</span>
+                    <span class="icm-chip icm-chip-amb">marginal</span>
+                    <span class="icm-chip icm-chip-neg">-EV</span>
+                  </div>
+                </div>
+                <div class="icm-grid" id="icm-grid" role="grid" aria-label="13 by 13 hold'em hand grid"></div>
+                <p class="icm-help" id="icm-gridHelp">Cell colour = EV of the aggressive action relative to folding, as % of the prize pool. Click a cell to lock/unlock that hand for an exploitative re-solve.</p>
+              </div>
+              <div class="icm-lockcol">
+                <h3 class="icm-h3">Node locking</h3>
+                <p class="icm-help" id="icm-lockWho">Select a seat, then lock its range.</p>
+                <label class="icm-label" for="icm-lockSlider">Top <span id="icm-lockPct">20</span>%</label>
+                <input class="icm-range" id="icm-lockSlider" type="range" min="0" max="100" step="1" value="20">
+                <div class="icm-btnrow">
+                  <button class="icm-btn icm-btn-sm" type="button" data-lock="nit">Nit</button>
+                  <button class="icm-btn icm-btn-sm" type="button" data-lock="nash">Nash</button>
+                  <button class="icm-btn icm-btn-sm" type="button" data-lock="loose">Loose</button>
+                  <button class="icm-btn icm-btn-sm icm-btn-ghost" type="button" data-lock="clear">Unlock</button>
+                </div>
+                <div class="icm-rangebox">
+                  <div class="icm-row icm-row-between">
+                    <span class="icm-label">Range</span>
+                    <span class="icm-pill" id="icm-rangePct">0%</span>
+                  </div>
+                  <code class="icm-code" id="icm-rangeText">—</code>
+                  <button class="icm-btn icm-btn-sm" id="icm-copyRange" type="button">Copy range</button>
+                </div>
+                <div class="icm-btncol">
+                  <button class="icm-btn icm-btn-sm" id="icm-exportCsv" type="button">Export grid CSV</button>
+                  <button class="icm-btn icm-btn-sm" id="icm-copyJson" type="button">Copy solved spot JSON</button>
+                  <button class="icm-btn icm-btn-sm" id="icm-printBtn" type="button">Print study report</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="icm-card">
+            <div class="icm-card-head">
+              <h2 class="icm-h2">Stack-to-ICM-equity distribution</h2>
+              <span class="icm-hint">Chip share vs prize-pool equity</span>
+            </div>
+            <div class="icm-chart" id="icm-chartStacks"></div>
+            <p class="icm-help">The gap between the two bars is the ICM tax: chip leaders are worth less than their chips, short stacks more. Both bars are normalised to the chips in play.</p>
+          </div>
+
+          <div class="icm-card">
+            <div class="icm-card-head">
+              <h2 class="icm-h2">Bubble Factor matrix</h2>
+              <span class="icm-hint">Δ$EV(lose) ÷ Δ$EV(win) — row player vs column player</span>
+            </div>
+            <div class="icm-bfwrap" id="icm-bfTable"></div>
+            <p class="icm-help">Bubble Factor &gt; 1 means losing the all-in costs more ICM equity than winning it gains. <strong>Req%</strong> is the calling equity needed at a 50% ChipEV pot-odds baseline: BF ÷ (1 + BF).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ REVIEW ============================ -->
+    <section class="icm-panel" id="icm-panelReview" role="tabpanel" aria-labelledby="icm-tabReview">
+      <div class="icm-card">
+        <div class="icm-card-head">
+          <h2 class="icm-h2">MTT hand-history batch grader</h2>
+          <span class="icm-hint">PokerStars · GGPoker · ACR/WPN · CoinPoker · PokerNow · .txt .log .csv .gz .zip</span>
+        </div>
+        <div class="icm-drop" id="icm-drop" tabindex="0" role="button" aria-label="Drop hand history files here or click to choose files">
+          <div class="icm-drop-in">
+            <svg viewBox="0 0 48 48" aria-hidden="true" class="icm-dropicon"><path d="M24 32V12m0 0l-7 7m7-7l7 7M10 32v4a4 4 0 004 4h20a4 4 0 004-4v-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p><strong>Drop hand history files here</strong> or click to choose</p>
+            <p class="icm-hint">Read locally with the File API. Nothing is uploaded; the file never leaves this tab.</p>
+          </div>
+          <input type="file" id="icm-fileInput" multiple accept=".txt,.log,.csv,.gz,.zip,text/plain" hidden>
+        </div>
+        <div class="icm-reviewopts">
+          <div class="icm-field icm-field-quarter">
+            <label class="icm-label" for="icm-stage">Tournament stage</label>
+            <select class="icm-input" id="icm-stage">
+              <option value="ft9">Final Table 9-max</option>
+              <option value="ft6">Final Table 6-max</option>
+              <option value="ft8">Final Table 8-max</option>
+              <option value="bubble">Bubble (min-cash)</option>
+              <option value="deep">Deep ITM</option>
+              <option value="early">Early / ChipEV</option>
+              <option value="custom">Custom payouts…</option>
+            </select>
+          </div>
+          <div class="icm-field icm-field-quarter">
+            <label class="icm-label" for="icm-reviewPayouts">Custom payouts</label>
+            <input class="icm-input" id="icm-reviewPayouts" type="text" spellcheck="false" placeholder="50, 30, 20">
+          </div>
+          <div class="icm-field icm-field-quarter">
+            <label class="icm-label" for="icm-threshold">Max effective stack (BB)</label>
+            <input class="icm-input" id="icm-threshold" type="number" min="5" max="60" step="1" value="25">
+          </div>
+          <div class="icm-field icm-field-quarter">
+            <label class="icm-label" for="icm-pool2">Prize pool ($)</label>
+            <input class="icm-input" id="icm-pool2" type="number" min="1" step="1" value="100000">
+          </div>
+        </div>
+        <div class="icm-reviewopts">
+          <label class="icm-check icm-check-inline"><input type="checkbox" id="icm-resteal"> Also grade facing an open raise (3-bet shove / resteal)</label>
+          <label class="icm-check icm-check-inline"><input type="checkbox" id="icm-persist" checked> Keep this review in local IndexedDB</label>
+          <span class="icm-hint" id="icm-reviewFiles">No files loaded yet.</span>
+        </div>
+        <div class="icm-btnrow">
+          <button class="icm-btn" id="icm-sampleBtn2" type="button">Load Sample 120-Hand MTT Final Table Session</button>
+          <button class="icm-btn" id="icm-clearReview" type="button">Clear review</button>
+        </div>
+      </div>
+
+      <div class="icm-card" id="icm-reviewCard">
+        <div class="icm-card-head">
+          <h2 class="icm-h2">Session grade</h2>
+          <span class="icm-hint" id="icm-reviewMeta">—</span>
+        </div>
+        <div class="icm-kpis" id="icm-reviewKpis"></div>
+        <div class="icm-chart" id="icm-chartEv"></div>
+        <p class="icm-help">Cumulative ICM equity lost across the graded hands, in % of the prize pool. Spikes are blunders; the line is flat when you play the Nash range.</p>
+        <div class="icm-tablewrap">
+          <table class="icm-table" id="icm-reviewTable">
+            <thead>
+              <tr>
+                <th>#</th><th>Hand</th><th>Spot</th><th>Pos</th><th>Hero hand</th><th>Eff. BB</th>
+                <th>Action</th><th>Optimal</th><th>diffEV %</th><th>diffEV $</th><th>Grade</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="icm-reviewBody"></tbody>
+          </table>
+        </div>
+        <div class="icm-btnrow">
+          <button class="icm-btn" id="icm-exportReviewCsv" type="button">Export graded review CSV</button>
+          <button class="icm-btn" id="icm-printReview" type="button">Print ICM study &amp; leak report</button>
+          <button class="icm-btn" id="icm-copyReviewJson" type="button">Copy review JSON</button>
+        </div>
+      </div>
+
+      <div class="icm-card">
+        <div class="icm-card-head">
+          <h2 class="icm-h2">Local storage (IndexedDB)</h2>
+          <span class="icm-hint" id="icm-idbStatus">not saved</span>
+        </div>
+        <p class="icm-help">Optionally keep your graded session and custom payout presets in this browser's IndexedDB. Nothing is sent anywhere; clearing site data removes it.</p>
+        <div class="icm-btnrow">
+          <button class="icm-btn" id="icm-saveBtn" type="button">Save session locally</button>
+          <button class="icm-btn" id="icm-restoreBtn" type="button">Restore saved session</button>
+          <button class="icm-btn icm-btn-danger" id="icm-wipeBtn" type="button">Wipe local data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ METHOD ============================ -->
+    <section class="icm-panel" id="icm-panelMethod" role="tabpanel" aria-labelledby="icm-tabMethod">
+      <div class="icm-card icm-prose">
+        <h2 class="icm-h2">Methodology, accuracy and honest caveats</h2>
+        <h3 class="icm-h3">Malmuth-Harville ICM (exact)</h3>
+        <p>ICM values a tournament stack as its expected share of the prize pool. Under Malmuth-Harville the probability that player <em>i</em> takes the next place among a set <em>S</em> of surviving players is <code>s<sub>i</sub> / Σ s<sub>S</sub></code>. Removing that player and repeating gives the finish-order distribution. This tool evaluates that recursion with a subset DP over the 2<sup>n</sup> alive sets: 9-handed is 512 subsets and runs in about 60&nbsp;µs, so the whole matrix of all-in outcomes is effectively instant. Fields above 10 players fall back to a deterministic seeded Monte-Carlo (20,000 Plackett-Luce permutations) and the result is flagged.</p>
+        <h3 class="icm-h3">Bubble Factor and required equity</h3>
+        <p>For a matchup between seat <em>i</em> and seat <em>j</em> the effective stack is <code>min(s<sub>i</sub>, s<sub>j</sub>)</code>. The tool computes the ICM equity of i if they win the all-in and if they lose it, then <strong>BF = Δ$EV(lose) ÷ Δ$EV(win)</strong>. At a 50% ChipEV pot-odds baseline the equity needed to call is <strong>BF ÷ (1 + BF)</strong>; the <em>risk premium</em> is that number minus 50%. A BF of 1.6 means you need 61.5% equity where ChipEV would ask for 50%.</p>
+        <h3 class="icm-h3">Preflop equity table</h3>
+        <p>The 169×169 all-in equity table is generated by <code>scripts/gen-equities.mjs</code> with a 7-card evaluator that is cross-checked against a brute-force 5-card-subset reference on random hands. Every class matchup enumerates all disjoint combo pairs and draws 120,000 boards; ties count ½. Nine benchmark matchups are solved by exact enumeration of all C(48,5) boards over suit-canonical combos:</p>
+        <ul id="icm-goldenList" class="icm-list"></ul>
+        <p>Equities are stored as a uint16/base64 upper triangle (14,365 entries, 28.7&nbsp;KB of data, 38.3&nbsp;KB base64 inside <code>equities.js</code>). Card removal is applied as a blocker matrix: the chance a caller holds class <em>k</em> given a hand from class <em>h</em> is reduced by the expected number of blocked combos of <em>k</em>.</p>
+        <h3 class="icm-h3">Nash push/fold</h3>
+        <p>Player 0 shoves all-in or folds. Each player behind, in action order, calls all-in or folds. Equity of every hand against every range is computed with blockers; the equilibrium is found by damped best-response (fictitious play) on the 169-hand strategies and the reported <strong>exploitability</strong> is the largest EV gain any single seat could still make by switching to its best response — typically under 0.05% of the prize pool. <strong>ChipEV comparison</strong> re-solves the same spot with a winner-takes-all payout array, where Malmuth-Harville equity reduces exactly to chip share.</p>
+        <h3 class="icm-h3">Multiway and overcall approximation</h3>
+        <p>Exact multiway equity is not available from a pairwise table, so overcallers are handled explicitly but approximately: a caller's EV is a probability-weighted blend of a heads-up showdown and a three-way pot, where the chance that a player behind also calls comes from their own calling range and the three-way equity shares come from a strength-ratio (Bradley-Terry) model over pairwise equities. Side pots between unequal stacks are not modelled in multiway pots. Multiway pots are rare in push/fold trees, so the effect on ranges is small — but it is an approximation, not a proof.</p>
+        <h3 class="icm-h3">PKO bounties</h3>
+        <p>When bounties are entered, each bounty is treated as an extra prize won by the eliminator. A player already all-in in the current hand receives the busted player's bounty; the rest of the pool is valued with a proportional-eliminator model: when a player busts next, the eliminator is drawn among the survivors proportionally to chips. The "half your bounty added to your own bounty" recycling is folded into the remaining pool. This is the standard simplification, not an exact PKO equilibrium.</p>
+        <h3 class="icm-h3">What this is not</h3>
+        <ul class="icm-list">
+          <li>It is not a postflop or multi-street GTO solver. When the money goes in it assumes a check-down, so it does not model equity realisation, position or playability.</li>
+          <li>Future game simulation (FGS) is not modelled. ICM is a model of the current hand, not of the next 30.</li>
+          <li>Opens, limps, min-raises and 3-bet pots below all-in are out of scope except the single facing-open-raise (resteal) mode, which uses static opener range percentages you supply.</li>
+          <li>Hand-history parsers are the same table-driven parsers as the Poker Hand History Analyzer; formats drift over time and unusual rooms may need a fixture.</li>
+          <li>Ranges are sensitive right at the call/fold boundary: the equity table is within about ±0.15 percentage points per matchup, so hands that sit within a hair of break-even can flip. The EV numbers, not a single boundary hand, are the signal.</li>
+        </ul>
+        <h3 class="icm-h3">How to export MTT hand histories</h3>
+        <ol class="icm-list">
+          <li><strong>PokerStars:</strong> Tools → Options → Hand History → enable "Save hand history", then use the Hand History Viewer and export tournament hands, or take the .txt files from your hand history folder.</li>
+          <li><strong>GGPoker:</strong> Settings → Hand History → enable saving, then collect the .txt files from the GGPoker hand history folder.</li>
+          <li><strong>ACR / WPN:</strong> the client writes .txt/.log tournament histories under the WPN hand history folder (older exports are UTF-16, which is detected automatically).</li>
+          <li><strong>CoinPoker:</strong> the client's hand history folder contains the .txt files; <strong>PokerNow</strong> logs export as .csv.</li>
+          <li>Zip them up if you like — .zip and .gz archives are unpacked in the browser, including nested archives up to three levels deep.</li>
+        </ol>
+        <h3 class="icm-h3">FAQ</h3>
+        <dl class="icm-faq">
+          <dt>What is the difference between diffEV % and diffEV $?</dt>
+          <dd>diffEV % is EV lost as a share of the prize pool at that hand, which is the fair way to compare a 9-max final table with a heads-up spot. diffEV $ multiplies it by the prize pool you entered.</dd>
+          <dt>Why is a hand "Optimal" with a negative diffEV?</dt>
+          <dd>Grades use thresholds: Optimal from −0.05%, Marginal to −0.25%, Inaccuracy to −0.75%, Blunder below that. A −0.02% EV loss rounds to "played the equilibrium range".</dd>
+          <dt>How are Top X% ranges defined?</dt>
+          <dd>Classes are ranked by all-in equity against a random hand weighted by combo count, then the top X% of the 1,326 combos is taken. The same ordering drives the node-locking slider and the resteal opener ranges.</dd>
+          <dt>Does it use my GPU or the network?</dt>
+          <dd>Neither. Everything runs in one Web Worker with local scripts. There is no network code at all: the CSP sets <code>connect-src 'none'</code> and the runtime wrappers count any attempted outbound call.</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="icm-foot">
+    <p><strong>ICM Preflop Solver &amp; MTT Hand Review</strong> — static files, zero dependencies, zero uploads. Post-session study only.</p>
+    <p class="icm-hint">Method: Malmuth-Harville ICM, 169×169 preflop equity table, damped best-response Nash push/fold, proportional-eliminator PKO model. Not affiliated with ICMIZER, HRC or GTO Wizard.</p>
+    <p class="icm-hint">MIT source: <a class="icm-link" href="https://github.com/Kuldar-K/icm-preflop-solver" target="_blank" rel="noopener noreferrer">github.com/Kuldar-K/icm-preflop-solver</a> · hand-history parsers shared with the <a class="icm-link" href="https://github.com/Kuldar-K/poker-hand-history-analyzer" target="_blank" rel="noopener noreferrer">Poker Hand History Analyzer</a>.</p>
+  </footer>
+
+  <div class="icm-modal" id="icm-modal" hidden>
+    <div class="icm-modal-box" role="dialog" aria-modal="true" aria-labelledby="icm-modalTitle">
+      <h3 class="icm-h3" id="icm-modalTitle">Confirm</h3>
+      <p id="icm-modalText"></p>
+      <div class="icm-btnrow">
+        <button class="icm-btn icm-btn-primary" id="icm-modalYes" type="button">Confirm</button>
+        <button class="icm-btn icm-btn-ghost" id="icm-modalNo" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div class="icm-tooltip" id="icm-tooltip" hidden></div>
+</div>
+<script src="icm.js"></script>
+<script src="equities.js"></script>
+<script src="solver.js"></script>
+<script src="sample.js"></script>
+<script src="worker-boot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

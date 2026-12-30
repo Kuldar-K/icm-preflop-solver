@@ -1,0 +1,33 @@
+{
+  "name": "icm-preflop-solver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ICM Preflop Solver & MTT Hand Review — 100% client-side, zero-dependency exact Malmuth-Harville ICM solver, Bubble Factor matrix, Nash push/fold preflop solver with node locking and batch MTT hand-history grading (PokerStars, GGPoker, ACR/WPN, CoinPoker, PokerNow). Zero network.",
+  "license": "MIT",
+  "author": "Kuldar-K",
+  "homepage": "https://cryptogambling.best/tools/icm-preflop-solver/",
+  "keywords": [
+    "poker",
+    "icm",
+    "icm-solver",
+    "push-fold",
+    "bubble-factor",
+    "mtt",
+    "hand-history",
+    "nash",
+    "pokerstars",
+    "ggpoker",
+    "web-worker",
+    "indexeddb",
+    "local-first",
+    "privacy",
+    "zero-dependencies"
+  ],
+  "scripts": {
+    "test": "node test/run-all.mjs",
+    "equities": "node scripts/gen-equities.mjs --samples 120000",
+    "equities:bench": "node scripts/gen-equities.mjs --bench",
+    "equities:exact": "node scripts/gen-equities.mjs --exact-only",
+    "serve": "python -m http.server 8801 --bind 127.0.0.1 --directory dist"
+  }
+}
